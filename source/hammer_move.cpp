@@ -1,5 +1,3 @@
-#include "draw.h"
-#include "patch.h"
 #include "mod.h"
 #include "evt_cmd.h"
 #include "gc/OSArena.h"

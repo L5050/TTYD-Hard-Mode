@@ -42,9 +42,9 @@ else
 
 TARGET		:=	$(notdir $(CURDIR)).$(VERSION)
 BUILD		:=	build.$(VERSION)
-SOURCES		:=	source $(wildcard source/*)
+SOURCES		:=	source $(wildcard source/*) ttyd-headers/source/mod/ $(wildcard source/*)
 DATA		:=	data
-INCLUDES	:=	include
+INCLUDES	:=	include ttyd-headers/include ttyd-headers/include/mod
 
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -129,7 +129,7 @@ export HFILES := $(addsuffix .h,$(subst .,_,$(BINFILES)))
 
 # For REL linking
 export LDFILES		:= $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.ld)))
-export MAPFILE		:= $(CURDIR)/include/lst/ttyd.$(VERSION).lst
+export MAPFILE		:= $(CURDIR)/ttyd-headers/linker/ttyd.$(VERSION).lst
 ifeq ($(VERSION),us)
 	export BANNERFILE	:= $(CURDIR)/images/banner_us.raw
 	export ICONFILE		:= $(CURDIR)/images/icon_us.raw
